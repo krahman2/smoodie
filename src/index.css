@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush-50: #fff5f7;
+  --color-blush-100: #ffe4ec;
+  --color-blush-200: #fecdd9;
+  --color-blush-300: #fda4b8;
+  --color-blush-400: #fb7185;
+  --color-blush-500: #f472b6;
+  --color-cream: #fffbf5;
+  --color-lavender: #ede9fe;
+  --color-lavender-dark: #c4b5fd;
+  --color-peach: #ffedd5;
+  --color-baby-blue: #dbeafe;
+  --color-soft-yellow: #fef9c3;
+  --color-warm-rose: #fb7185;
+  --color-deep-blue: #93c5fd;
+  --font-cozy: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-cozy);
+  background: linear-gradient(160deg, #fff5f7 0%, #fef3f8 30%, #fdf4ff 60%, #fffbf5 100%);
+  min-height: 100dvh;
+  color: #6b4f5a;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fecdd9;
+  border-radius: 999px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.animate-gentle-bounce {
+  animation: gentle-bounce 2s ease-in-out infinite;
+}
+
+.input-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: rgba(255, 245, 247, 0.5);
+  border: 1px solid #fecdd9;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #6b4f5a;
+  outline: none;
+}
+
+.input-field:focus {
+  ring: 2px solid #fda4b8;
+  box-shadow: 0 0 0 2px #fda4b840;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
